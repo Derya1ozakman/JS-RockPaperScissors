@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taş Kağıt Makas</title>
+    <style>
+        * {
+            background-color: rgb(67, 67, 67);
+            color: rgb(239, 227, 206);
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .rps {
+            background-color: gray;
+            border: none;
+            border-radius: 12px;
+            width: 300px;
+            height: 300px;
+            display: grid;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        img {
+            background-color: gray;
+            width: 290px;
+            height: 290px;
+        }
+
+        #zero {
+            background-color: gray;
+            border-radius: 7px;
+            width: 100px;
+            height: 50px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 style="font-size:400%;">Taş🪨 Kağıt📄 Makas✂️</h1>
+    <p style="font-size:200%;">Taş Kağıt Makas oyununa hoş geldiniz 😊</p>
+
+    <div style="display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      margin-left: 120px;
+      gap: 28px;">
+        <button onclick="playGame('Taş')" class="rps"><img src="rock.png"></button>
+        <button onclick="playGame('Kağıt')" class="rps"><img src="paper.png"></button>
+        <button onclick="playGame('Makas')" class="rps"><img src="scissors.png"></button>
+    </div>
+
+    <div id="choices" style="font-size:150%; margin-top:30px;"></div>
+    <div id="result" style="font-size:180%; margin-top:10px; font-weight:bold;"></div>
+    <div id="scoreboard" style="display: flex; justify-content: center; gap: 20px; font-size:150%; margin-top:30px;">
+        <div id="win">Kazanma sayısı: 0</div>
+        <div id="tie">Berabere sayısı: 0</div>
+        <div id="lose">Kaybetme sayısı: 0</div>
+    </div>
+    <br>
+    <button onclick="
+        wins = 0;
+        ties = 0;
+        losses = 0;
+        document.getElementById('win').innerHTML = `Kazanma sayısı: 0`;
+        document.getElementById('tie').innerHTML = `Berabere sayısı: 0`;
+        document.getElementById('lose').innerHTML = `Kaybetme sayısı: 0`;
+        " id="zero">Sıfırla</button>
+
+    <script>
+
+        let wins = 0;
+        let ties = 0;
+        let losses = 0;
+
+        function playGame(playerMove) {
+            const computerMove = pickComputerMove();
+            let result;
+
+            if (playerMove === computerMove) {
+                result = "Berabere kaldınız. Tekrar deneyiniz.";
+            } else if (
+                (playerMove === 'Taş' && computerMove === 'Makas') ||
+                (playerMove === 'Kağıt' && computerMove === 'Taş') ||
+                (playerMove === 'Makas' && computerMove === 'Kağıt')
+            ) {
+                result = "Tebrikler, kazandınız! 🎉";
+            } else {
+                result = "Kaybettiniz. 😢";
+            }
+
+            document.getElementById('choices').innerHTML = `Sen: ${playerMove} | Bilgisayar: ${computerMove}`;
+            document.getElementById('result').innerHTML = result;
+            score(result);
+        }
+
+        function pickComputerMove() {
+            const options = ['Taş', 'Kağıt', 'Makas'];
+            const computerMove = options[Math.floor(Math.random() * options.length)];
+            return computerMove;
+        }
+
+
+        function score(result) {
+
+            if (result === "Tebrikler, kazandınız! 🎉") {
+                wins++;
+            }
+            else if (result === "Berabere kaldınız. Tekrar deneyiniz.") {
+                ties++;
+            }
+            else if (result === "Kaybettiniz. 😢") {
+                losses++;
+            }
+
+            document.getElementById('win').innerHTML = `Kazanma sayısı: ${wins}`;
+            document.getElementById('tie').innerHTML = `Berabere sayısı: ${ties}`;
+            document.getElementById('lose').innerHTML = `Kaybetme sayısı: ${losses}`;
+        }
+
+
+
+    </script>
+</body>
+
+</html>
